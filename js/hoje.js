@@ -55,7 +55,7 @@ let ver=null,real=null;
 const CH='semanas-frutas';let abertas=[],marca='',faltaDias=0,abrindo=0;
 try{abertas=JSON.parse(localStorage.getItem(CH))||[]}catch{}
 const LUZ=Array.from({length:12},(_,i)=>`<path d="M120 130L108 12h24Z" transform="rotate(${i*30} 120 130)"/>`).join('');
-const cadeado=`<svg viewBox="0 0 240 240" aria-hidden="true"><ellipse cx="124" cy="219" rx="74" ry="8" fill="#2a1710" opacity=".18"/><g class="luz" fill="#ffd45e">${LUZ}</g><g class="tudo"><g class="arco"><path d="M80 122V86a40 40 0 0 1 80 0v36" fill="none" stroke="#8b94a3" stroke-width="20"/><path d="M76 120V86a44 44 0 0 1 44-43" fill="none" stroke="#c9d0da" stroke-width="7"/></g><path d="M66 108H174a18 18 0 0 1 18 18V192a22 22 0 0 1-22 22H70a22 22 0 0 1-22-22V126a18 18 0 0 1 18-18Z" fill="#9c1f16"/><path d="M66 108H166a18 18 0 0 1 18 18V184a22 22 0 0 1-22 22H70a22 22 0 0 1-22-22V126a18 18 0 0 1 18-18Z" fill="#d63a2c"/><circle cx="116" cy="148" r="15" fill="#2a1710"/><path d="M109 152h14l6 34h-26Z" fill="#2a1710"/><path d="M62 126q2-8 12-8h26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".45"/></g></svg>`;
+const cadeado=`<svg viewBox="0 0 240 240" aria-hidden="true"><ellipse cx="124" cy="219" rx="74" ry="8" fill="#2a1710" opacity=".18"/><g class="luz" fill="#ffd45e">${LUZ}</g><g class="tudo"><g class="arco"><path d="M80 122V86a40 40 0 0 1 80 0v36" fill="none" stroke="#8b94a3" stroke-width="20"/><path d="M76 120V86a44 44 0 0 1 44-43" fill="none" stroke="#c9d0da" stroke-width="7"/></g><path d="M66 108H174a18 18 0 0 1 18 18V192a22 22 0 0 1-22 22H70a22 22 0 0 1-22-22V126a18 18 0 0 1 18-18Z" fill="#c46f5e"/><path d="M66 108H166a18 18 0 0 1 18 18V184a22 22 0 0 1-22 22H70a22 22 0 0 1-22-22V126a18 18 0 0 1 18-18Z" fill="#e8907e"/><circle cx="116" cy="148" r="15" fill="#2a1710"/><path d="M109 152h14l6 34h-26Z" fill="#2a1710"/><path d="M62 126q2-8 12-8h26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".45"/></g></svg>`;
 const atual=()=>Math.min(40,real);
 const trancada=()=>real>=4&&!abertas.includes(marca+':'+atual());
 function tranca(titulo,texto,ativo){
@@ -77,7 +77,7 @@ function semana(festa){
   if(ver===null&&trancada())return tranca('Fruta nova liberada','Toque no cadeado para descobrir.',true);
   const d=S[s];
   $('arte').className=festa?'pop':'';
-  $('arte').innerHTML=desenho(d[0])+(festa?Array.from({length:22},(_,i)=>{const a=i/22*6.283,k=110+i%3*32;return`<i style="--x:${Math.round(Math.cos(a)*k)}px;--y:${Math.round(Math.sin(a)*k)}px;--g:${i*47%360+180}deg;background:${['#d63a2c','#ffb81f','#4e8b3a','#df4577','#4f6fc0'][i%5]}"></i>`}).join(''):'');
+  $('arte').innerHTML=desenho(d[0])+(festa?Array.from({length:22},(_,i)=>{const a=i/22*6.283,k=110+i%3*32;return`<i style="--x:${Math.round(Math.cos(a)*k)}px;--y:${Math.round(Math.sin(a)*k)}px;--g:${i*47%360+180}deg;background:${['#e8907e','#ffb81f','#4e8b3a','#df4577','#4f6fc0'][i%5]}"></i>`}).join(''):'');
   $('arte').firstChild.setAttribute('aria-label','Desenho de '+d[1]);
   $('fruta').textContent='Do tamanho de '+d[1];
   $('cp').textContent=comp(s);$('cpn').textContent=s<20?'da cabeça ao bumbum':'da cabeça aos pés';
