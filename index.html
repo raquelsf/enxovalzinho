@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semanas na data</title>
+<meta name="description" content="App de gravidez em português com três telas. Hoje mostra a semana de gestação e guarda a fruta do tamanho do bebê atrás de um cadeado: a cada semana nova, um toque abre o cadeado com animação e revela a fruta, o comprimento e o peso. Por data calcula semanas, dias e meses em qualquer data. Enxoval responde a um formulário e monta a lista de roupas, fraldas, quarto, passeio e mala da maternidade. Amarelo com vermelho-tomate, que muda para rosa ou azul conforme o sexo escolhido, feito para celular. Também chamado de calculadora gestacional, tamanho do bebê por fruta e lista de enxoval.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+<header id="topo" style="padding:10px max(5vw,16px) 0"><div class="in"><div class="sexo" role="group" aria-label="Sexo do bebê"><span>O bebê é</span><button type="button" data-sx="menina">Menina</button><button type="button" data-sx="menino">Menino</button><button type="button" data-sx="">Surpresa</button></div></div></header>
+<nav aria-label="Telas"><div class="in"><a href="#hoje" id="n-hoje" aria-current="page">Hoje</a><a href="#semanas" id="n-semanas">Por data</a><a href="#enxoval" id="n-enxoval">Enxoval</a></div></nav>
+<div id="t-hoje">
+<section class="band"><div class="in" id="hj">
+  <div>
+    <p class="dia" id="hdia"></p>
+    <h1 id="htit"></h1>
+    <div id="hinfo">
+      <p id="hsub"></p>
+      <div id="prog"><i></i></div>
+      <p id="pl"><span id="pf"></span><span id="pr"></span></p>
+    </div>
+    <div class="f" id="hdum" style="background:var(--card);border-radius:20px;padding:16px;margin-top:18px"><label for="dum">Primeiro dia da última menstruação</label><input type="date" id="dum"><p class="hint" id="hext" aria-live="polite"></p></div>
+  </div>
+  <div id="palco">
+    <div id="vez"><button type="button" id="ant" aria-label="Semana anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button><b id="vt" aria-live="polite"></b><button type="button" id="prox" aria-label="Próxima semana"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></button></div>
+    <div id="arte"></div>
+    <p id="fruta" tabindex="-1" style="outline:0"></p>
+    <p id="prx"></p>
+    <div id="med"><div><small>Comprimento</small><b id="cp"></b><small id="cpn"></small></div><div><small>Peso</small><b id="ps"></b><small id="psn"></small></div></div>
+    <button type="button" class="plain" id="volta">Voltar para hoje</button>
+  </div>
+</div></section>
+<section class="band" id="fase"><div class="in"><h2 id="ft"></h2><p id="fx"></p></div></section>
+<section class="band" id="hfonte" style="background:var(--card)"><div class="in">
+  <p class="hint" style="margin:0;max-width:68ch">Até 19 semanas, o comprimento vai da cabeça ao bumbum; a partir de 20, da cabeça aos pés. São médias para gestação de um bebê só, e variar é normal. Comprimentos e pesos até 19 semanas: embriologia da UNSW, Austrália. Pesos a partir de 20: curva de Hadlock, usada em ultrassom. As frutas são só uma brincadeira. Quem avalia o crescimento é o seu pré-natal.</p>
+</div></section>
+</div>
+<div id="t-semanas" hidden>
+<section class="band"><div class="in">
+<h1>Com quantas semanas vou estar?</h1>
+<p id="semvazio" style="font-size:19px;max-width:34ch;margin-top:12px" hidden>Coloque o primeiro dia da última menstruação na aba <a href="#hoje" style="color:inherit;font-weight:700">Hoje</a> para usar esta tela.</p>
+<div class="top">
+<form id="form">
+  <div class="f"><label for="alvo">Data que você quer consultar</label><input type="date" id="alvo">
+    <div class="chips"><button type="button" data-mais="7">+1 semana</button><button type="button" data-mais="28">+4 semanas</button><button type="button" data-mais="0">Hoje</button></div>
+  </div>
+</form>
+<div id="res" aria-live="polite">
+  <p id="msg" hidden></p>
+  <div id="ok">
+    <p id="quando"></p>
+    <p class="big" id="num"></p>
+    <p id="mes"></p>
+    <p id="extra"></p>
+  </div>
+  <button type="button" id="copiar">Copiar resultado</button>
+</div>
+</div></div></section>
+
+<div id="detalhes">
+<section class="band" id="regua"><div class="in">
+  <h2>Onde isso fica nas 40 semanas</h2>
+  <div class="mk"><span id="mk-hoje"></span></div>
+  <div id="barra" aria-hidden="true"></div>
+  <div class="mk" style="padding-top:4px"><span id="mk-alvo"></span></div>
+  <div class="tri"><div>1º trimestre</div><div>2º trimestre</div><div>3º trimestre</div></div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Datas para guardar</h2>
+  <dl id="marcos"></dl>
+</div></section>
+<section class="band" id="meses"><div class="in">
+  <h2>Mês a mês</h2>
+  <ol id="lista"></ol>
+  <p class="hint" style="margin-top:14px">Segue a tabela do Ministério da Saúde, em que cada mês equivale a 4 semanas e meia. É uma aproximação: no pré-natal, o que vale são as semanas.</p>
+</div></section>
+</div>
+</div>
+<div id="t-enxoval" hidden>
+<section class="band"><div class="in">
+<h1>O enxoval do bebê, na medida</h1>
+<div class="top">
+<form id="fe">
+  <div class="f"><label for="nome">Nome do bebê (opcional)</label><input type="text" id="nome" maxlength="40" autocomplete="off" placeholder="Ainda não decidimos"></div>
+  <div class="f"><label for="nasc">Quando o bebê nasce, ou nasceu?</label><input type="date" id="nasc"><p class="hint" id="nh"></p></div>
+  <div class="f"><label for="uf">Em que estado ele vai morar?</label><select id="uf"></select></div>
+  <fieldset><legend>Sua cidade, perto da capital, é</legend><div class="op" data-k="cid"></div></fieldset>
+  <fieldset><legend>Quantas vezes por semana vai lavar roupa?</legend><div class="op" data-k="lav"></div></fieldset>
+  <fieldset><legend>Como a roupa seca?</legend><div class="op" data-k="sec"></div></fieldset>
+  <fieldset><legend>Tamanho do bebê no ultrassom</legend><div class="op" data-k="porte"></div></fieldset>
+  <fieldset><legend>Quantos bebês?</legend><div class="op" data-k="gem"></div></fieldset>
+  <fieldset><legend>Montar a lista até</legend><div class="op" data-k="ate"></div></fieldset>
+  <fieldset><legend>Que fralda vão usar?</legend><div class="op" data-k="fr"></div></fieldset>
+  <fieldset><legend>Como pretendem alimentar?</legend><div class="op" data-k="al"></div></fieldset>
+  <fieldset><legend>Estilo da lista</legend><div class="op" data-k="folga"></div></fieldset>
+</form>
+<div>
+  <p id="em" aria-live="polite" style="font-size:20px;font-weight:600" hidden></p>
+  <div id="eok">
+    <p id="tl" style="font-size:18px;font-weight:600"></p>
+    <p class="big"><span id="tot"></span><small>peças de roupa</small></p>
+    <p id="ts" style="max-width:40ch"></p>
+    <div id="clima"></div>
+    <p id="cleg"></p>
+    <button type="button" class="acao" id="cope">Copiar lista</button>
+  </div>
+</div>
+</div></div></section>
+<div id="edet">
+<section class="band" id="pecas"><div class="in">
+  <h2>Roupas, por tamanho</h2>
+  <p style="margin:-8px 0 22px;max-width:60ch">Mude a quantidade ideal se quiser e marque o que já tem. A última coluna mostra o que falta.</p>
+  <div id="tams" class="gr"></div>
+  <button type="button" class="plain" id="sug" style="margin-top:24px">Voltar às quantidades sugeridas</button>
+</div></section>
+<section class="band"><div class="in">
+  <h2>O resto do enxoval</h2>
+  <div id="extras" class="gr"></div>
+  <p id="consumo" style="margin-top:20px;max-width:62ch"></p>
+</div></section>
+<section class="band" id="mala"><div class="in">
+  <h2>Mala da maternidade</h2>
+  <p style="margin:-8px 0 20px;max-width:60ch">As roupas saem da lista acima, não são compras a mais. Deixe pronta por volta da 35ª semana e confira com a lista da sua maternidade.</p>
+  <div id="malas"></div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Não precisa comprar</h2>
+  <ul id="nao">
+    <li>Protetor ou kit berço: risco de sufocamento</li>
+    <li>Travesseiro, almofada ou ninho para o berço</li>
+    <li>Rolinho ou segura-bebê</li>
+    <li>Andador: a Sociedade Brasileira de Pediatria é contra</li>
+    <li>Muita roupa e muita fralda RN: ele usa por poucas semanas</li>
+  </ul>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Antes de comprar</h2>
+  <div id="dicas">
+    <p><b>Comece por RN e P</b>Deixe M e G para depois que ele nascer, quando você já souber o ritmo de crescimento.</p>
+    <p><b>Para dormir, camadas</b>A Sociedade Brasileira de Pediatria recomenda vestir em camadas em vez de usar cobertas, com o berço livre de mantas e objetos soltos.</p>
+    <p><b>Touca, só na rua</b>Dentro de casa e no sono, cabeça e rosto ficam descobertos. Uma camada a mais que a do adulto costuma bastar.</p>
+  </div>
+</div></section>
+</div>
+<section class="band" style="border-top:2px solid var(--ink);font-size:15px"><div class="in"><p style="max-width:68ch">As quantidades são estimativas: trocas por dia, vezes os dias entre lavar e secar, ajustadas pelo clima e comparadas com listas públicas de maternidades, planos de saúde e lojas. Cada lista traz números diferentes, então use como ponto de partida. O clima vem de médias históricas da capital do estado, então anos e cidades variam. A maternidade pode ter uma lista própria; confira com ela.</p></div></section>
+</div>
+<footer class="band"><div class="in">
+  <p id="notadum">A conta parte do primeiro dia da última menstruação, com parto provável em 280 dias. Se o ultrassom deu uma idade diferente, siga a datação do seu pré-natal. Esta página não substitui a orientação médica.</p>
+  <p>O que você digita fica salvo só neste navegador.</p>
+  <button type="button" class="plain" id="limpar">Apagar meus dados</button>
+</div></footer>
+</main>
+<script src="js/semanas.js"></script>
+<script src="js/enxoval.js"></script>
+<script src="js/hoje.js"></script>
+<script src="js/sexo.js"></script>
+</body>
+</html>
