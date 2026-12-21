@@ -116,6 +116,7 @@ function desenha(){
   $('tl').textContent=`${e.nome?e.nome+': ':''}${idade>0?'de agora':'do nascimento'} aos ${e.ate} meses (${UF[e.uf][0]})`.replace(/^./,c=>c.toUpperCase());
   const ms=Array.from({length:+e.ate},(_,i)=>(mesDe(N)+i)%12);
   $('clima').innerHTML=ms.map(m=>{const b=faixa(m);return`<div><i class="${b}" style="height:${{frio:34,ameno:58,quente:82}[b]}px;margin-top:${{frio:48,ameno:24,quente:0}[b]}px"></i>${MS[m]}</div>`}).join('');
+  $('clima').setAttribute('aria-label','Clima previsto mês a mês: '+ms.map(m=>MS[m]+', '+NOME[faixa(m)]).join('; ')+'.');
   const por=b=>ms.filter(m=>faixa(m)===b).map(m=>MS[m]);
   $('cleg').textContent='Clima previsto: '+['frio','ameno','quente'].filter(b=>por(b).length).map(b=>NOME[b]+(por(b).length===ms.length?' em todos os meses':' em '+por(b).join(', '))).join('; ')+'.';
   const bloco=(h,sub,it,id)=>`<section><h3>${h}</h3><p>${sub}</p><div class="l c"><span>Item</span><span>Ideal</span><span>Já tenho</span><span>Falta</span></div>`+
