@@ -85,8 +85,9 @@ function restos(T){
 }
 function mala(){
   // só leva o que existe na lista de RN e P
-  const g=+e.gem,tem=(ks,max)=>Math.min(max*g,lista.filter(T=>T.id==='RN'||T.id==='P').flatMap(T=>T.it).filter(p=>ks.some(k=>p.k.endsWith(k))).reduce((a,p)=>a+num(e.q,p.k,p.v),0)),q=(v,u,p)=>v?[[v+' '+(v===1?u:p)]]:[];
-  return[['Para o bebê',[...q(tem(['bc','bl'],6),'body','bodies'),...q(tem(['mj'],6),'mijão','mijões'),...q(tem(['mc','ml','mq'],6),'macacão','macacões'),...q(tem(['mi'],6),'par de meia','pares de meia'),...q(tem(['cs'],2),'casaquinho','casaquinhos'),[`${2*g} mantas leves`],['1 pacote de fralda RN'],['Roupa da saída'],['Bebê conforto instalado no carro']]],
+  const g=+e.gem,tem=(ks,max)=>Math.min(max*g,lista.filter(T=>T.id==='RN'||T.id==='P').flatMap(T=>T.it).filter(p=>ks.some(k=>p.k.endsWith(k))).reduce((a,p)=>a+num(e.q,p.k,p.v),0)),q=(v,u,p,k)=>v?[[v+' '+(v===1?u:p),k]]:[];
+  // a chave (k) não depende da quantidade, para o item continuar marcado quando o número muda; são as mesmas chaves que o plural já gerava
+  return[['Para o bebê',[...q(tem(['bc','bl'],6),'body','bodies','bodie'),...q(tem(['mj'],6),'mijão','mijões','mijõe'),...q(tem(['mc','ml','mq'],6),'macacão','macacões','macac'),...q(tem(['mi'],6),'par de meia','pares de meia','pares'),...q(tem(['cs'],2),'casaquinho','casaquinhos','casaq'),[`${2*g} mantas leves`],['1 pacote de fralda RN'],['Roupa da saída'],['Bebê conforto instalado no carro']]],
   ['Para a mãe',[['Documentos, carteirinha e exames do pré-natal'],['3 camisolas ou pijamas com abertura na frente'],['2 sutiãs de amamentação'],['Calcinhas confortáveis'],['Absorvente noturno'],['Chinelo'],['Produtos de higiene'],['Roupa para a alta'],['Carregador de celular']]]];
 }
 const num=(o,k,d)=>{const v=o[k];return v===undefined?d:v};
@@ -126,7 +127,7 @@ function desenha(){
   const f3=x=>(Math.round(x*+e.gem/50)*50).toLocaleString('pt-BR');
   $('consumo').textContent=e.fr==='p'?'':`Até os ${e.ate} meses, o bebê deve usar perto de ${f3((e.ate==='3'?91*7.5:e.ate==='6'?91*7.5+92*6.5:91*7.5+92*6.5+91*6)*(e.fr==='x'?.5:1))} fraldas descartáveis no total${e.fr==='x'?', se metade das trocas for com pano':''}. Vá comprando aos poucos, conforme ele cresce.`;
   $('mala').hidden=idade>0;
-  $('malas').innerHTML=mala().map(([t,it],a)=>`<section><h3>${t}</h3>${it.map(([x],i)=>{const k=a+'-'+x.replace(/^\d+ /,'').slice(0,5);return`<label><input type="checkbox" id="m-${a}-${i}" data-m="${k}"${e.c[k]?' checked':''}><span>${x}</span></label>`}).join('')}</section>`).join('');
+  $('malas').innerHTML=mala().map(([t,it],a)=>`<section><h3>${t}</h3>${it.map(([x,id],i)=>{const k=a+'-'+(id||x.replace(/^\d+ /,'').slice(0,5));return`<label><input type="checkbox" id="m-${a}-${i}" data-m="${k}"${e.c[k]?' checked':''}><span>${x}</span></label>`}).join('')}</section>`).join('');
   soma();
 }
 const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(e))}catch{}};
@@ -156,7 +157,10 @@ window.dppMudou=()=>{if(!e.nm)desenha()};
 window.limpaEnxoval=()=>{e=PAD();try{localStorage.removeItem(KEY)}catch{}desenha()};
 window.iniciaEnxoval=s=>{
   if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
-  e={...PAD(),...(s||{})};if(e.ue||!UF[e.uf]){e.uf='';e.ue=false}desenha();
+  e={...PAD(),...(s||{})};if(e.ue||!UF[e.uf]){e.uf='';e.ue=false}
+  // chaves antigas da mala, geradas quando a quantidade era 1
+  for(const[a,b]of[['0-body','0-bodie'],['0-mijão','0-mijõe'],['0-par d','0-pares']])if(e.c[a]){e.c[b]=1;delete e.c[a]}
+  desenha();
 };
 window.iniciaEnxoval(window.enxSalvo);
 const tela=()=>{
